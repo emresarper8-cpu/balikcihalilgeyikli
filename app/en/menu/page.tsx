@@ -77,7 +77,7 @@ const categories: { title: string; items: MenuItem[] }[] = [
       {
         name: "Anchovies",
         turkish: "Hamsi",
-        price: "350₺",
+        price: "400₺",
         portion: "350–400 g",
         allergens: ["Fish", "Gluten"],
         image: "/menu/hamsi.jpg.png",
