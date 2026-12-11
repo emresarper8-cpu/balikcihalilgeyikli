@@ -56,7 +56,7 @@ const categories: {
       },
       {
         name: "Hamsi",
-        price: "350₺",
+        price: "400₺",
         portion: "350–400 g, çiğ, temizlenmemiş, kılçıklı, unlu",
         calories: "500–700 kcal",
         allergens: ["Balık", "Gluten"],
