@@ -70,7 +70,7 @@ const categories: { title: string; items: MenuItem[] }[] = [
       },
       {
         name: "Hamsi",
-        price: "350₺",
+        price: "400₺",
         portion: "350–400 g",
         allergens: ["Balık", "Gluten"],
         image: "/menu/hamsi.jpg.png",
