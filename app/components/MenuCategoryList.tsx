@@ -22,9 +22,9 @@ export default function MenuCategoryList({
       <nav
         ref={navigationRef}
         aria-label={tr ? "Menü kategorileri" : "Menu categories"}
-        className="mb-8 scroll-mt-4 md:hidden"
+        className="mb-8 scroll-mt-4"
       >
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-7">
           {categories.map((category, index) => (
             <button
               type="button"
@@ -47,7 +47,7 @@ export default function MenuCategoryList({
         <div
           key={category.title}
           id={`${id}-category-${index}`}
-          className={selected === index ? "block" : "hidden md:block"}
+          className={selected === index ? "block" : "hidden"}
         >
           {category.content}
         </div>
@@ -58,7 +58,7 @@ export default function MenuCategoryList({
           navigationRef.current?.scrollIntoView({ block: "start" });
           navigationRef.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
         }}
-        className="mb-6 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-semibold text-[#08253f] md:hidden"
+        className="mb-6 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-semibold text-[#08253f]"
       >
         {tr ? "↑ Kategorilere Dön" : "↑ Back to Categories"}
       </button>
