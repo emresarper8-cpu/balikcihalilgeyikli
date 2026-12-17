@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import MenuCategoryList from "../../components/MenuCategoryList";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -393,8 +394,12 @@ export default function EnglishMenu() {
             Fresh daily products from the Aegean
           </p>
 
-          {categories.map((category) => (
-            <section key={category.title} className="mb-16">
+          <MenuCategoryList
+            language="en"
+            categories={categories.map((category) => ({
+              title: category.title,
+              content: (
+            <section className="mb-16">
               <h2 className="text-3xl font-bold text-[#08253f] mb-8 border-b pb-4">
                 {category.title}
               </h2>
@@ -472,7 +477,9 @@ export default function EnglishMenu() {
                 ))}
               </div>
             </section>
-          ))}
+              ),
+            }))}
+          />
 
           <p className="text-center text-[#08253f] mt-12">
             🌊 Fresh from the sea – Enjoy your meal! 🌊

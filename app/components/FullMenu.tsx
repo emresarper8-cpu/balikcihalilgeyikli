@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import MenuCategoryList from "./MenuCategoryList";
 
 type MenuItem = {
   name: string;
@@ -330,8 +331,12 @@ export default function FullMenu() {
             Ege'den günlük taze lezzetler
           </p>
 
-          {categories.map((category) => (
-            <section key={category.title} className="mb-16">
+          <MenuCategoryList
+            language="tr"
+            categories={categories.map((category) => ({
+              title: category.title,
+              content: (
+            <section className="mb-16">
               <h2 className="text-3xl font-bold text-[#08253f] mb-8 border-b pb-4">
                 {category.title}
               </h2>
@@ -410,7 +415,9 @@ export default function FullMenu() {
                 ))}
               </div>
             </section>
-          ))}
+              ),
+            }))}
+          />
 
           <p className="text-center text-[#08253f] mt-12">
             🌊 Denizden Gelen Tazelik - Afiyet Olsun! 🌊
