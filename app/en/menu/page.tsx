@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import MenuCategoryList from "../../components/MenuCategoryList";
 
 import MenuPhoto from "../../components/MenuPhoto";
