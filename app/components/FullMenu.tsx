@@ -1,8 +1,11 @@
+import MenuCategoryList from "./MenuCategoryList";
 
-import Image from "next/image";
+import MenuPhoto from "./MenuPhoto";
+import { loadPublicMenu } from "../lib/public-menu";
 
 type MenuItem = {
   name: string;
+  desc?: string;
   price: string;
   portion?: string;
   calories?: string;
@@ -10,7 +13,7 @@ type MenuItem = {
   image?: string;
 };
 
-const categories: {
+const staticCategories: {
   title: string;
   items: MenuItem[];
 }[] = [
@@ -297,7 +300,10 @@ const categories: {
   },
 ];
 
-export default function FullMenu() {
+export default async function FullMenu() {
+  let categories: typeof staticCategories = staticCategories;
+  let unavailable = false;
+  try { categories = (await loadPublicMenu(false)) ?? staticCategories; } catch { categories = []; unavailable = true; }
   return (
     <main className="min-h-screen bg-white text-[#08253f]">
       <header className="bg-[#061a2e] text-white py-5">
@@ -330,6 +336,7 @@ export default function FullMenu() {
             Ege'den günlük taze lezzetler
           </p>
 
+          {categories.length === 0 ? <p className="text-center text-gray-500" role="status">{unavailable ? "Menü şu anda yüklenemiyor. Lütfen personelimize danışın." : "Şu anda aktif ürün bulunmuyor."}</p> : <MenuCategoryList titles={categories.map(category => category.title)}>
           {categories.map((category) => (
             <section key={category.title} className="mb-16">
               <h2 className="text-3xl font-bold text-[#08253f] mb-8 border-b pb-4">
@@ -343,25 +350,15 @@ export default function FullMenu() {
                     className="rounded-3xl overflow-hidden shadow-xl hover:-translate-y-2 hover:shadow-2xl transition duration-300 bg-white border border-gray-100"
                   >
                     <div className="relative aspect-square w-full bg-white">
-                      {item.image ? (
-                        <Image
-                          src={item.image}
-                          alt={item.name}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-contain p-3"
-                        />
-                      ) : (
-                        <div className="h-full flex items-center justify-center text-gray-400">
-                          Balıkçı Halil
-                        </div>
-                      )}
+                      <MenuPhoto src={item.image} alt={item.name} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                     </div>
 
                     <div className="p-6">
                       <h3 className="text-2xl font-bold text-[#08253f]">
                         {item.name}
                       </h3>
+
+                      {item.desc && <p className="mt-3 text-gray-600">{item.desc}</p>}
 
                       {item.portion && (
                         <p className="mt-3 text-gray-600">
@@ -411,6 +408,7 @@ export default function FullMenu() {
               </div>
             </section>
           ))}
+          </MenuCategoryList>}
 
           <p className="text-center text-[#08253f] mt-12">
             🌊 Denizden Gelen Tazelik - Afiyet Olsun! 🌊

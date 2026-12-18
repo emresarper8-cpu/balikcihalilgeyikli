@@ -1,0 +1,38 @@
+BALIKÇI HALİL GEYİKLİ — ADMIN PANELİ DENEME GÜNCELLEMESİ
+
+Bu ZIP, daha önce denediğiniz kategori seçimli web sitesi projesinin üzerine
+uygulanacak dosyaları içerir. Tam proje değildir.
+1. VS Code'da dev sunucusunu Ctrl+C ile durdurun.
+2. ZIP'i ayrı bir klasöre ayıklayın; içindeki app, public, supabase klasörlerini
+   ve package.json / package-lock.json dosyalarını mevcut proje ana klasörüne
+   (package.json olan klasöre) kopyalayın. Birleştir ve dosyaları değiştir seçin.
+   Var olan .env.local dosyanızı koruyun. ZIP'te .env veya parola yoktur.
+3. Proje terminalinde npm.cmd install çalıştırın. npm audit fix --force kullanmayın.
+4. Supabase SQL Editor / Primary Database ekranında
+   supabase/01-menu-kurulum.sql dosyasının TAMAMINI çalıştırın.
+   İşlem eski kayıtları değiştirmez veya silmez; catalog_version=1 altında güncel
+   7 kategori ve 35 ürünü ekler. Aynı SQL tekrar çalıştırılırsa mevcut yeni katalog
+   ezilmez. RLS yönetici yetkisini kontrol eder. Fotoğraf bucket'ı oluşturulur.
+   Sonuçta 7 kategori ve 35 ürün görünmelidir.
+5. npm.cmd run dev ile başlatın ve http://localhost:3000/admin adresini açın.
+   Daha önce Supabase Authentication bölümünde açılmış yönetici e-posta/şifresiyle
+   giriş yapın. Hesabın user_id değeri public.menu_admins tablosunda olmalıdır.
+   Web sitesinde herkese açık üyelik veya varsayılan yönetici şifresi yoktur.
+6. Önce paneli kontrol edin. Müşteri menüsü bu sırada kod içindeki güncel sabit
+   menüyü gösterir; değişiklikler deneme amaçlı yeni katalogda kalır.
+7. Admin paneli ve SQL başarılıysa yerel .env.local dosyasının sonuna
+   MENU_DATABASE_ENABLED=true
+   satırını ekleyin ve dev sunucusunu yeniden başlatın. /menu ve /en/menu artık
+   aynı güncel katalogdan okuyacaktır. Yenilemede fiyat ve durum güncellenir.
+   Bağlantı başarısızsa eski fiyatlara dönmez; geçici hata mesajı gösterir.
+   Veritabanı kapalıysa MENU_DATABASE_ENABLED=false ile kod içindeki menüye
+   dönebilirsiniz; panel değişiklikleri silinmez.
+8. Gerçek yayına geçmeden önce admin girişini, pasife alma, fiyat değiştirme,
+   fotoğraf yükleme ve iki dilde menüyü birlikte test edin. Vercel üretim
+   değişkenleri henüz değiştirilmedi. .env.local dosyasını Git'e eklemeyin.
+
+Not: Ürün ve kategorileri silmek yerine pasife alabilirsiniz. Mevcut fotoğraflar
+aynen kullanılır; yeni fotoğraflar sadece kendi Supabase projenizin
+bh-menu-photos bucket'ına yüklenir (JPG/PNG/WEBP, maksimum 5 MB).
+Yeni fotoğraf yükleyip ürün kaydı başarısız olursa o dosya bucket'ta kalabilir.
+MasaPro / POS bu pakette yer almaz.
