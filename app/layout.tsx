@@ -1,3 +1,5 @@
+import DocumentLanguage from "./components/document-language";
+import { alternateLanguages } from "./lib/locales";
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
@@ -32,11 +34,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
-    languages: {
-      "tr-TR": "/",
-      "en-US": "/en",
-      "x-default": "/",
-    },
+    languages: alternateLanguages(),
   },
   robots: {
     index: true,
@@ -110,6 +108,7 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData),
           }}
         />
+        <DocumentLanguage />
         {children}
       </body>
     </html>

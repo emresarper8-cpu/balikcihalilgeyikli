@@ -140,6 +140,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  for (const locale of ["de", "fr"]) {
+    for (const suffix of ["", "/menu", "/explore"]) pages.push({path: "/"+locale+suffix, priority: suffix ? 0.9 : 1, changeFrequency: "weekly"});
+  }
   return pages.map((page) => ({
     url: `${baseUrl}${page.path}`,
     lastModified: new Date(),
@@ -147,3 +150,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.priority,
   }));
 }
+

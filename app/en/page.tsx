@@ -1,10 +1,13 @@
+import { alternateLanguages } from "../lib/locales";
+import Hero from "../components/hero";
+import QuickLinks from "../components/quick-links";
 
 import type { Metadata } from "next";
 
 import EnglishNavbar from "./components/navbar";
 import About from "./components/about";
 import Gallery from "./components/gallery";
-import Reviews from "./components/reviews";
+import Reviews from "../components/reviews";
 import Contact from "./components/contact";
 import WhatsApp from "./components/whatsapp";
 import Footer from "./components/footer";
@@ -17,11 +20,7 @@ export const metadata: Metadata = {
     "Discover fresh fish, seafood and traditional Aegean meze at Balıkçı Halil in Geyikli, Çanakkale. A family tradition since 1999.",
   alternates: {
     canonical: "/en",
-    languages: {
-      "tr-TR": "/",
-      "en-US": "/en",
-      "x-default": "/",
-    },
+    languages: alternateLanguages(),
   },
   robots: {
     index: true,
@@ -61,47 +60,8 @@ export default function EnglishHomePage() {
     <main className="bg-[#071826] text-white">
       <EnglishNavbar />
 
-      {/* HERO */}
-      <section
-        className="min-h-screen bg-cover bg-center relative flex items-center justify-center text-center"
-        style={{
-          backgroundImage: "url('/bahce.jpg')",
-        }}
-      >
-        <div className="absolute inset-0 bg-black/70"></div>
-
-        <div className="relative z-10 px-6 py-24">
-          <h2 className="text-yellow-300 tracking-[8px] text-lg font-semibold">
-            SINCE 1999
-          </h2>
-
-          <h1 className="text-5xl md:text-7xl font-extrabold mt-8 drop-shadow-xl text-white leading-tight">
-            Balıkçı <span className="text-cyan-400">Halil</span>
-            <br />
-            Geyikli
-          </h1>
-
-          <h3 className="text-2xl md:text-4xl text-cyan-300 font-bold mt-5">
-            Fish Restaurant
-          </h3>
-
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a
-              href="/en/menu"
-              className="bg-cyan-500 hover:bg-cyan-600 px-8 py-4 rounded-full text-lg font-bold text-white transition"
-            >
-              🍽️ View Digital Menu
-            </a>
-
-            <a
-              href="#gallery"
-              className="border-2 border-white hover:bg-white hover:text-black px-8 py-4 rounded-full text-lg font-bold text-white transition"
-            >
-              📸 View Gallery
-            </a>
-          </div>
-        </div>
-      </section>
+      <Hero locale="en" />
+      <QuickLinks locale="en" />
 
    
       {/* INTRODUCTION */}
@@ -194,15 +154,13 @@ export default function EnglishHomePage() {
       <Stats />
 
       {/* ABOUT */}
-      <About />
+      <div id="about"><About /></div>
 
       {/* GALLERY */}
-      <div id="gallery">
-        <Gallery />
-      </div>
+      <Gallery />
 
       {/* REVIEWS */}
-      <Reviews />
+      <Reviews locale="en" />
 
       {/* CTA */}
       <CTA />
@@ -217,3 +175,4 @@ export default function EnglishHomePage() {
     </main>
   );
 }
+

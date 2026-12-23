@@ -1,3 +1,4 @@
+import { alternateLanguages } from "../lib/locales";
 export const dynamic = "force-dynamic";
 
 
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     "Balıkçı Halil Geyikli menüsü. Günlük taze balıklar, deniz ürünleri, Ege mezeleri, balık ekmek, kalamar ve ızgara seçenekleri.",
   alternates: {
     canonical: "/menu",
+    languages: alternateLanguages(true),
   },
   robots: {
     index: true,
@@ -35,3 +37,4 @@ export const metadata: Metadata = {
 export default function MenuPage() {
   return <FullMenu />;
 }
+

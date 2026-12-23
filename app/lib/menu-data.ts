@@ -33,12 +33,13 @@ export function toMenu(categories: Category[], products: Product[], english: boo
     items: products.filter(p => p.category_id === c.id && p.active === true).map(p => ({
       name: english ? p.name_en || p.name_tr : p.name_tr,
       turkish: p.name_tr_display_en || p.name_tr,
-      desc: (english ? p.description_en : p.description_tr) || "",
+      desc: (english ? p.description_en || p.description_tr : p.description_tr) || "",
       price: priceText(p), priceUpdatedAt: p.price_updated_at || undefined,
-      portion: (english ? p.portion_en : p.portion_tr) || undefined,
-      calories: (english ? p.calories_en : p.calories_tr) || undefined,
-      allergens: (english ? p.allergens_en : p.allergens_tr) || undefined,
+      portion: (english ? p.portion_en || p.portion_tr : p.portion_tr) || undefined,
+      calories: (english ? p.calories_en || p.calories_tr : p.calories_tr) || undefined,
+      allergens: (english ? (p.allergens_en?.length ? p.allergens_en : p.allergens_tr) : p.allergens_tr) || undefined,
       image: safeImage(p.image_url),
     })),
   }));
 }
+
