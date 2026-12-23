@@ -32,7 +32,7 @@ export function toMenu(categories: Category[], products: Product[], english: boo
     title: english ? c.name_en || c.name_tr : c.name_tr,
     items: products.filter(p => p.category_id === c.id && p.active === true).map(p => ({
       name: english ? p.name_en || p.name_tr : p.name_tr,
-      turkish: p.name_tr_display_en || p.name_tr,
+      turkish: p.name_tr_display_en && p.name_tr_display_en.length <= 90 ? p.name_tr_display_en : p.name_tr,
       desc: (english ? p.description_en || p.description_tr : p.description_tr) || "",
       price: priceText(p), priceUpdatedAt: p.price_updated_at || undefined,
       portion: (english ? p.portion_en || p.portion_tr : p.portion_tr) || undefined,

@@ -365,6 +365,7 @@ export default async function InternationalMenu({locale = "en"}: {locale?: "en" 
       return {...item, name: name === item.name && item.name.toLocaleLowerCase("tr") === item.turkish.toLocaleLowerCase("tr") && known ? translateMenu(known.name,locale) : name,
         desc: translateMenu(item.desc, locale),
         portion: item.portion ? translatePortion(item.portion,locale) : undefined,
+        calories: item.calories ? translatePortion(item.calories,locale) : undefined,
         allergens: item.allergens?.map(a=>translateMenu(a,locale))};
     })
   }));
@@ -450,7 +451,7 @@ export default async function InternationalMenu({locale = "en"}: {locale?: "en" 
                               <p>{t.energy}: {item.calories}</p>
                             )}
 
-                            {item.allergens && (
+                            {!!item.allergens?.length && (
                               <p>
                                 {t.allergens}: {item.allergens.join(" · ")}
                               </p>
