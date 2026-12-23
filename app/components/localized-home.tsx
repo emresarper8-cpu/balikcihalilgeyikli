@@ -1,3 +1,4 @@
+import { galleryPhotos } from "../lib/gallery-photos";
 import Navbar from "./navbar";
 import Hero from "./hero";
 import QuickLinks from "./quick-links";
@@ -17,7 +18,7 @@ const copy = {
   about: "De génération en génération", history: ["La tradition de pêche de notre grand-père Hüsnü s'est poursuivie avec le commerce que notre père a ouvert au débarcadère d'Odunluk en 1999.", "Ce qui a commencé en 2011 avec la préparation de poisson dans une simple poêle est devenu le restaurant Balıkçı Halil, ici à Geyikli.", "Pour nous, il s'agit de bien plus que de cuisiner du poisson : nous partageons une tradition familiale, les saveurs de la mer Égée et un accueil chaleureux."], stats: ["Nos débuts à Geyikli","Années d'expérience","Générations","Saveurs fraîches"], gallery: "Saveurs et sérénité chez Balıkçı Halil", cta: "Du poisson frais à Geyikli", ctaText: "Découvrez les saveurs de la mer Égée avec vos proches. Nous serons ravis de vous accueillir.", address: "Adresse", phone: "Téléphone", hours: "Horaires d'ouverture", daily: "Tous les jours, de 12 h à 20 h 30", whatsapp: "Écrire sur WhatsApp", rights: "Tous droits réservés."
  }
 };
-const photos = ["/bahce.jpg", "/bahce1.jpg", "/bahce2.jpg", "/bahce3.jpg", "/bahce4.jpg", "/balik.jpg", "/balik1.jpg", "/dükkan-önü.jpg", "/kapı.jpg", "/masa.jpg", "/sardalye1.jpg", "/teras.jpg", "/teras1.jpg"];
+const photos = galleryPhotos.map(photo => photo.src);
 export default function LocalizedHome({ locale }: {locale: NewLocale}) {
   const t = copy[locale], n=navText[locale];
   return <main lang={locale} className="bg-[#071826] text-white">

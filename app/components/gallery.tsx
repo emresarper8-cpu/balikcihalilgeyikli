@@ -1,20 +1,7 @@
+import { galleryPhotos } from "../lib/gallery-photos";
 
 export default function Gallery() {
-  const images = [
-    "/bahce.jpg",
-    "/bahce1.jpg",
-    "/bahce2.jpg",
-    "/bahce3.jpg",
-    "/bahce4.jpg",
-    "/balik.jpg",
-    "/balik1.jpg",
-    "/dükkan-önü.jpg",
-    "/kapı.jpg",
-    "/masa.jpg",
-    "/sardalye1.jpg",
-    "/teras.jpg",
-    "/teras1.jpg",
-  ];
+  const images = galleryPhotos.map(photo => photo.src);
 
   return (
     <section id="galeri" className="bg-[#071826] py-20">
@@ -35,6 +22,8 @@ export default function Gallery() {
             >
               <img
                 src={img}
+                loading="lazy"
+                decoding="async"
                 alt={img}
                 className="w-full h-72 object-cover transition duration-500 group-hover:scale-110"
               />
@@ -46,3 +35,4 @@ export default function Gallery() {
     </section>
   );
 }
+
