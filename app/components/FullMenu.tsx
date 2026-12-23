@@ -1,3 +1,4 @@
+import LanguageLinks from "./language-links";
 import MenuCategoryList from "./MenuCategoryList";
 
 import MenuPhoto from "./MenuPhoto";
@@ -306,23 +307,10 @@ export default async function FullMenu() {
   try { categories = (await loadPublicMenu(false)) ?? staticCategories; } catch { categories = []; unavailable = true; }
   return (
     <main className="min-h-screen bg-white text-[#08253f]">
-      <header className="bg-[#061a2e] text-white py-5">
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <a href="/" className="font-bold text-xl">
-            Balıkçı <span className="text-cyan-400">Halil</span> Geyikli
-          </a>
-
-          <div className="flex gap-3">
-            <a href="/" className="px-4 py-2 rounded-full bg-white/10">
-              Ana Sayfa
-            </a>
-            <a
-              href="/en/menu"
-              className="px-4 py-2 rounded-full bg-cyan-500 font-bold"
-            >
-              EN
-            </a>
-          </div>
+      <header className="bg-[#061a2e] text-white py-4">
+        <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3">
+          <a href="/" className="font-bold text-lg">Balıkçı <span className="text-cyan-400">Halil</span> Geyikli</a>
+          <div className="flex flex-wrap items-center gap-2"><a href="/" className="px-3 py-2 rounded-full bg-white/10 text-sm">Ana Sayfa</a><LanguageLinks locale="tr" menu /></div>
         </div>
       </header>
 
@@ -446,3 +434,4 @@ export default async function FullMenu() {
     </main>
   );
 }
+

@@ -1,3 +1,5 @@
+import Hero from "./components/hero";
+import QuickLinks from "./components/quick-links";
 
 import Navbar from "./components/navbar";
 import About from "./components/about";
@@ -14,47 +16,8 @@ export default function Home() {
     <main className="bg-[#071826] text-white">
       <Navbar />
 
-      {/* HERO */}
-      <section
-        className="min-h-screen bg-cover bg-center relative flex items-center justify-center text-center"
-        style={{
-          backgroundImage: "url('/bahce.jpg')",
-        }}
-      >
-        <div className="absolute inset-0 bg-black/70"></div>
-
-        <div className="relative z-10 px-6 py-24">
-          <h2 className="text-yellow-300 tracking-[8px] text-lg font-semibold">
-            SINCE 1999
-          </h2>
-
-          <h1 className="text-5xl md:text-7xl font-extrabold mt-8 drop-shadow-xl text-white leading-tight">
-            Balıkçı <span className="text-cyan-400">Halil</span>
-            <br />
-            Geyikli
-          </h1>
-
-          <h3 className="text-2xl md:text-4xl text-cyan-300 font-bold mt-5">
-            Balık Restoranı
-          </h3>
-
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a
-              href="/menu"
-              className="bg-cyan-500 hover:bg-cyan-600 px-8 py-4 rounded-full text-lg font-bold text-white transition"
-            >
-              🍽️ Dijital Menüyü Gör
-            </a>
-
-            <a
-              href="#galeri"
-              className="border-2 border-white hover:bg-white hover:text-black px-8 py-4 rounded-full text-lg font-bold text-white transition"
-            >
-              📸 Galeriyi Gör
-            </a>
-          </div>
-        </div>
-      </section>
+      <Hero locale="tr" />
+      <QuickLinks locale="tr" />
 
       {/* KISA TANITIM */}
       <section className="bg-[#071826] py-24">
@@ -152,15 +115,13 @@ export default function Home() {
       <Stats />
 
       {/* HAKKIMIZDA */}
-      <About />
+      <div id="hakkimizda"><About /></div>
 
       {/* GALERİ */}
-      <div id="galeri">
-        <Gallery />
-      </div>
+      <Gallery />
 
       {/* YORUMLAR */}
-      <Reviews />
+      <Reviews locale="tr" />
 
       {/* ÇAĞRI */}
       <CTA />
@@ -175,3 +136,4 @@ export default function Home() {
     </main>
   );
 }
+
