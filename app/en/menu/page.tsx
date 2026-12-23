@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 type MenuItem = {
   name: string;
   turkish: string;
-  price: string;
+  price: string; priceUpdatedAt?: string;
   portion?: string;
   calories?: string;
   allergens?: string[];
@@ -439,9 +439,16 @@ export default async function EnglishMenu() {
                           Balıkçı Halil
                         </span>
 
-                        <span className="text-2xl font-bold text-[#08253f]">
-                          {item.price}
-                        </span>
+                        <div className="text-right">
+                          <span className="text-2xl font-bold text-[#08253f]">
+                            {item.price}
+                          </span>
+                          {item.priceUpdatedAt && (
+                            <p className="mt-1 text-xs font-normal text-gray-500">
+                              Price last updated: {new Date(item.priceUpdatedAt).toLocaleDateString("tr-TR", {timeZone:"Europe/Istanbul",day:"2-digit",month:"2-digit",year:"numeric"})}
+                            </p>
+                          )}
+                        </div>
                       </div>
 
                       {(item.calories || item.allergens) && (

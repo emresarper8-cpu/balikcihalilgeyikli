@@ -10,7 +10,7 @@ const primary = "rounded-lg bg-[#08253f] px-4 py-3 font-semibold text-white disa
 const secondary = "rounded-lg border border-slate-200 bg-white px-4 py-2.5 font-semibold text-[#08253f] disabled:opacity-50";
 const blankProduct = (category_id = ""): Omit<Product, "id"> => ({
   category_id, name_tr: "", name_en: "", name_tr_display_en: "",
-  description_tr: "", description_en: "", price: 0, price_label: null,
+  description_tr: "", description_en: "", price: 0, price_updated_at: null, price_label: null,
   image_url: null, sort_order: 0, active: true, catalog_version: CATALOG,
   portion_tr: "", portion_en: "", calories_tr: "", calories_en: "", allergens_tr: [], allergens_en: [],
 });
@@ -198,6 +198,18 @@ export default function MenuAdmin({enabled}: {enabled: boolean}) {
             <TextField label="İngilizce menüdeki Türkçe alt başlık (isteğe bağlı)" value={editing.name_tr_display_en} change={v=>setEditing({...editing,name_tr_display_en:v})}/>
             <label className="text-sm font-semibold">Fiyat (₺)<input className={field+" mt-1"} inputMode="decimal" value={price} onChange={e=>setPrice(e.target.value)} required/></label>
             <TextField label="Fiyat aralığı (isteğe bağlı, ör. 200–300)" value={range} change={setRange}/>
+            <label className="text-sm font-semibold">
+              Fiyat güncelleme tarihi
+              <input
+                type="date"
+                className={field+" mt-1"}
+                value={editing.price_updated_at ? new Date(editing.price_updated_at).toLocaleDateString("sv-SE", {timeZone:"Europe/Istanbul"}) : ""}
+                onChange={e=>setEditing({...editing,price_updated_at:e.target.value ? e.target.value+"T12:00:00+03:00" : null})}
+              />
+              <span className="mt-1 block text-xs font-normal text-slate-500">
+                Fiyat değiştiğinde otomatik güncellenir.
+              </span>
+            </label>
             <label className="flex items-center gap-2 py-2 font-semibold"><input type="checkbox" checked={editing.active===true} onChange={e=>setEditing({...editing,active:e.target.checked})}/> Menüde göster</label>
             <TextField label="Açıklama (TR)" multiline value={editing.description_tr} change={v=>setEditing({...editing,description_tr:v})}/>
             <TextField label="Açıklama (EN)" multiline value={editing.description_en} change={v=>setEditing({...editing,description_en:v})}/>
