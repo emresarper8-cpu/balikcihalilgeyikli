@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { alternateLanguages } from "./lib/locales";
 import Hero from "./components/hero";
 import QuickLinks from "./components/quick-links";
 
@@ -10,6 +12,13 @@ import WhatsApp from "./components/whatsapp";
 import Footer from "./components/footer";
 import Stats from "./components/stats";
 import CTA from "./components/cta";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    languages: alternateLanguages(),
+  },
+};
 
 export default function Home() {
   return (

@@ -17,3 +17,13 @@ export function sectionPath(locale: Locale, section: "gallery" | "about" | "revi
 export function alternateLanguages(isMenu = false) {
   return { "tr-TR": isMenu ? menuPath("tr") : homePath("tr"), "en-US": isMenu ? menuPath("en") : homePath("en"), "de-DE": isMenu ? menuPath("de") : homePath("de"), "fr-FR": isMenu ? menuPath("fr") : homePath("fr"), "x-default": isMenu ? menuPath("tr") : "/" };
 }
+
+export function alternateGuideLanguages() {
+  return {
+    "tr-TR": guidePath("tr"),
+    "en-US": guidePath("en"),
+    "de-DE": guidePath("de"),
+    "fr-FR": guidePath("fr"),
+    "x-default": guidePath("tr"),
+  };
+}

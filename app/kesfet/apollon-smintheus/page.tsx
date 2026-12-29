@@ -5,6 +5,13 @@ export const metadata = {
   title: "Apollon Smintheus Tapınağı | Geyikli'yi Keşfet",
   description:
     "Gülpınar'daki Apollon Smintheus Tapınağı'nın tarihi, mimarisi, İlyada kabartmaları ve ziyaret rehberi.",
+  alternates: {
+    canonical: "/kesfet/apollon-smintheus",
+    languages: {
+      "tr-TR": "/kesfet/apollon-smintheus",
+      "en-US": "/en/explore/apollon-smintheus",
+    },
+  },
 };
 
 export default function ApollonSmintheusPage() {

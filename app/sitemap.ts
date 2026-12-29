@@ -1,13 +1,13 @@
 
 import type { MetadataRoute } from "next";
 
-const baseUrl = "https://balikcihalilgeyikli.com";
+const baseUrl = "https://www.balikcihalilgeyikli.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     // TÜRKÇE SAYFALAR
     {
-      path: "",
+      path: "/",
       priority: 1,
       changeFrequency: "weekly" as const,
     },
@@ -145,7 +145,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   return pages.map((page) => ({
     url: `${baseUrl}${page.path}`,
-    lastModified: new Date(),
     changeFrequency: page.changeFrequency,
     priority: page.priority,
   }));

@@ -5,6 +5,13 @@ export const metadata = {
   title: "Neandria Antik Kenti | Geyikli'yi Keşfet",
   description:
     "Neandria Antik Kenti'nin tarihi, Çığrı Dağı, antik surları ve Geyikli'den ulaşım rehberi.",
+  alternates: {
+    canonical: "/kesfet/neandria",
+    languages: {
+      "tr-TR": "/kesfet/neandria",
+      "en-US": "/en/explore/neandria",
+    },
+  },
 };
 
 export default function NeandriaPage() {

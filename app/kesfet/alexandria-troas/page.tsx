@@ -5,6 +5,13 @@ export const metadata = {
   title: "Alexandria Troas Antik Kenti | Geyikli'yi Keşfet",
   description:
     "Alexandria Troas Antik Kenti'nin tarihi, antik limanı, Herodes Atticus Hamamı ve Geyikli'den ulaşım rehberi.",
+  alternates: {
+    canonical: "/kesfet/alexandria-troas",
+    languages: {
+      "tr-TR": "/kesfet/alexandria-troas",
+      "en-US": "/en/explore/alexandria-troas",
+    },
+  },
 };
 
 export default function AlexandriaTroasPage() {

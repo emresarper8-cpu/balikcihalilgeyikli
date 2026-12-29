@@ -5,6 +5,13 @@ export const metadata = {
   title: "Babakale | Geyikli'yi Keşfet",
   description:
     "Çanakkale Ayvacık Babakale Köyü, Osmanlı döneminden kalma kalesi, tarihî limanı ve geleneksel bıçakçılığı.",
+  alternates: {
+    canonical: "/kesfet/babakale",
+    languages: {
+      "tr-TR": "/kesfet/babakale",
+      "en-US": "/en/explore/babakale",
+    },
+  },
 };
 
 export default function BabakalePage() {

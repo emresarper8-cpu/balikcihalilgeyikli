@@ -5,6 +5,13 @@ export const metadata = {
   title: "Truva Antik Kenti | Geyikli'yi Keşfet",
   description:
     "Truva Antik Kenti'nin tarihi, dokuz arkeolojik katmanı, Troya Savaşı, Truva Atı ve ziyaret rehberi.",
+  alternates: {
+    canonical: "/kesfet/truva",
+    languages: {
+      "tr-TR": "/kesfet/truva",
+      "en-US": "/en/explore/troy",
+    },
+  },
 };
 
 export default function TruvaPage() {

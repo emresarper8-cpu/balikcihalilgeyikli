@@ -5,6 +5,13 @@ export const metadata = {
   title: "Assos Antik Kenti | Geyikli'yi Keşfet",
   description:
     "Assos Antik Kenti'nin tarihi, Athena Tapınağı, Aristoteles ve antik kentte görülebilecek yapılar hakkında gezi rehberi.",
+  alternates: {
+    canonical: "/kesfet/assos",
+    languages: {
+      "tr-TR": "/kesfet/assos",
+      "en-US": "/en/explore/assos",
+    },
+  },
 };
 
 export default function AssosPage() {

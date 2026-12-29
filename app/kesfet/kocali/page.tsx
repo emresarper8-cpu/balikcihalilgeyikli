@@ -5,6 +5,13 @@ export const metadata = {
   title: "Koçali Köyü | Geyikli'yi Keşfet",
   description:
     "Çanakkale Ezine Koçali Köyü'nün tarihi, Kız Kalesi, Roma dönemi granit sütun ocakları ve Osmanlı dönemi eserleri.",
+  alternates: {
+    canonical: "/kesfet/kocali",
+    languages: {
+      "tr-TR": "/kesfet/kocali",
+      "en-US": "/en/explore/kocali",
+    },
+  },
 };
 
 export default function KocaliPage() {
