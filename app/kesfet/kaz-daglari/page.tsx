@@ -5,6 +5,13 @@ export const metadata = {
   title: "Kaz Dağları | Geyikli'yi Keşfet",
   description:
     "Kaz Dağları'nın doğal güzellikleri, Ayazma, şelaleleri, kanyonları ve mitolojik geçmişi.",
+  alternates: {
+    canonical: "/kesfet/kaz-daglari",
+    languages: {
+      "tr-TR": "/kesfet/kaz-daglari",
+      "en-US": "/en/explore/kaz-daglari",
+    },
+  },
 };
 
 export default function KazDaglariPage() {

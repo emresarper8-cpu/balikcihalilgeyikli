@@ -5,6 +5,13 @@ export const metadata = {
   title: "Dalyan Kalpli Göl | Geyikli'yi Keşfet",
   description:
     "Çanakkale Ezine Dalyan'daki Kalpli Göl'ün oluşumu, pembe rengi, doğal özellikleri ve ziyaret rehberi.",
+  alternates: {
+    canonical: "/kesfet/kalpli-gol",
+    languages: {
+      "tr-TR": "/kesfet/kalpli-gol",
+      "en-US": "/en/explore/kalpli-gol",
+    },
+  },
 };
 
 export default function KalpliGolPage() {

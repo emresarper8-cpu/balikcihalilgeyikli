@@ -1,5 +1,4 @@
 import DocumentLanguage from "./components/document-language";
-import { alternateLanguages } from "./lib/locales";
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
@@ -9,7 +8,7 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://balikcihalilgeyikli.com"),
+  metadataBase: new URL("https://www.balikcihalilgeyikli.com"),
   title: {
     default: "Balıkçı Halil Geyikli | Balık Restoranı",
     template: "%s | Balıkçı Halil Geyikli",
@@ -31,10 +30,6 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: "/icon.png",
-  },
-  alternates: {
-    canonical: "/",
-    languages: alternateLanguages(),
   },
   robots: {
     index: true,
@@ -60,14 +55,14 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
-  "@id": "https://balikcihalilgeyikli.com/#restaurant",
+  "@id": "https://www.balikcihalilgeyikli.com/#restaurant",
   name: "Balıkçı Halil Geyikli",
-  url: "https://balikcihalilgeyikli.com/",
-  image: "https://balikcihalilgeyikli.com/logo.jpg",
+  url: "https://www.balikcihalilgeyikli.com/",
+  image: "https://www.balikcihalilgeyikli.com/logo.jpg",
   telephone: "+905433450017",
   priceRange: "₺₺",
   servesCuisine: ["Balık", "Deniz ürünleri", "Ege mutfağı"],
-  menu: "https://balikcihalilgeyikli.com/menu",
+  menu: "https://www.balikcihalilgeyikli.com/menu",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Vatan Sk. 5",

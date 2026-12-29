@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import { alternateGuideLanguages } from "../lib/locales";
 
 export const metadata: Metadata = {
 title: "Geyikli'yi Keşfet",
@@ -7,7 +8,7 @@ title: "Geyikli'yi Keşfet",
     "Geyikli'nin tarihini, antik kentlerini, doğal güzelliklerini ve çevresindeki keşif rotalarını Balıkçı Halil Geyikli rehberinde keşfedin.",
   alternates: {
     canonical: "/kesfet",
-    languages: { "tr-TR": "/kesfet", "en-US": "/en/explore" },
+    languages: alternateGuideLanguages(),
   },
 };
 

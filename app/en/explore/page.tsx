@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import { alternateGuideLanguages } from "../../lib/locales";
 
 export const metadata: Metadata = {
   title: "Discover Geyikli",
@@ -7,11 +8,7 @@ export const metadata: Metadata = {
     "Discover the ancient cities, historical landmarks and natural beauty around Geyikli, Çanakkale, with Balıkçı Halil's local travel guide.",
   alternates: {
     canonical: "/en/explore",
-    languages: {
-      "tr-TR": "/kesfet",
-      "en-US": "/en/explore",
-      "x-default": "/kesfet",
-    },
+    languages: alternateGuideLanguages(),
   },
   openGraph: {
     title: "Discover Geyikli | Balıkçı Halil Geyikli",

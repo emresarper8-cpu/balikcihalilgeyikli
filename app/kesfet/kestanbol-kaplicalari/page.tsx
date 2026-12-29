@@ -5,6 +5,13 @@ export const metadata = {
   title: "Kestanbol Kaplıcaları | Geyikli'yi Keşfet",
   description:
     "Ezine Kestanbol Kaplıcaları'nın tarihî geçmişi, jeotermal kaynakları ve termal turizm özellikleri.",
+  alternates: {
+    canonical: "/kesfet/kestanbol-kaplicalari",
+    languages: {
+      "tr-TR": "/kesfet/kestanbol-kaplicalari",
+      "en-US": "/en/explore/kestanbol-kaplicalari",
+    },
+  },
 };
 
 export default function KestanbolKaplicalariPage() {
